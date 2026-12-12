@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-# GM-347 (SMK-37 Pro). Host tests, then the device build (JieLi toolchain + AC79 SDK), then the host tests again with the
+# GM-37 (SMK-37 Pro). Host tests, then the device build (JieLi toolchain + AC79 SDK), then the host tests again with the
 # package in place (the update-path tests). The .fwsc is uploaded as an artifact.
 name: build
 on:
@@ -37,20 +37,20 @@ jobs:
             git clone --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git "$AC79_SDK"
           fi
           test "$(git -C "$AC79_SDK" rev-parse HEAD)" = d179b4484759423312073f5fbb232501aa491047
-      - name: Device build (SMK-37 Elite, MKE-P37, then the Pro last the tests read build/gm347.fwsc)
+      - name: Device build (SMK-37 Elite, MKE-P37, then the Pro last the tests read build/gm37.fwsc)
         run: |
-          MODEL=elite sh build.sh && cp build/gm347-elite.fwsc "$RUNNER_TEMP/"
-          MODEL=mke sh build.sh && cp build/gm347-mke.fwsc "$RUNNER_TEMP/"
+          MODEL=elite sh build.sh && cp build/gm37-elite.fwsc "$RUNNER_TEMP/"
+          MODEL=mke sh build.sh && cp build/gm37-mke.fwsc "$RUNNER_TEMP/"
           sh build.sh
-          cp "$RUNNER_TEMP"/gm347-elite.fwsc "$RUNNER_TEMP"/gm347-mke.fwsc build/
+          cp "$RUNNER_TEMP"/gm37-elite.fwsc "$RUNNER_TEMP"/gm37-mke.fwsc build/
       - name: Host tests with the package
         run: sh tests/run_tests.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: gm347-${{ github.sha }}
+          name: gm37-${{ github.sha }}
           path: |
-            build/gm347.fwsc
-            build/gm347-elite.fwsc
-            build/gm347-mke.fwsc
+            build/gm37.fwsc
+            build/gm37-elite.fwsc
+            build/gm37-mke.fwsc
             build/fm1gm.bin
             build/scenarios

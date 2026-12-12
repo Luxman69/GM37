@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* GM-347: each preset's loudness on the host (a C major chord, the loudest 50 ms of its first 1.5 s, no spring),
+/* GM-37: each preset's loudness on the host (a C major chord, the loudest 50 ms of its first 1.5 s, no spring),
  * for tools/gen_gr_patches.py: prints "program rms". tools/gr_level.sh builds and runs it. */
 #include <stdio.h>
 #include <math.h>

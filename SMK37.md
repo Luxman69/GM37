@@ -1,6 +1,6 @@
-# GM-347 sull'M-Vave SMK-37 Pro
+# GM-37 sull'M-Vave SMK-37 Pro
 
-GM-347 è un firmware per la tastiera M-Vave SMK-37 Pro (va bene anche per la Starrykey 37 Play) ispirato a un
+GM-37 è un firmware per la tastiera M-Vave SMK-37 Pro (va bene anche per la Starrykey 37 Play) ispirato a un
 synth analogico semi-modulare monofonico del 2018. By Luxman, powered by Claude.
 
 Nasce da XA347: stesso sequencer a 16 tracce, stessi comandi della tastiera, stesso installer. Il motore
@@ -58,7 +58,7 @@ La vera macchina non ha memorie: tutti i preset sono originali. I livelli sono b
 
 ## Comandi
 
-| Controllo SMK-37 | In GM-347 |
+| Controllo SMK-37 | In GM-37 |
 |---|---|
 | 27 tasti centrali (F3..G5) + 10 esterni | 37 note, con la dinamica della tastiera |
 | Pad 1..16 | selezionano la traccia 1..16. Colore: arancio parte mono, blu poly, giallo batteria |
@@ -71,7 +71,7 @@ La vera macchina non ha memorie: tutti i preset sono originali. I livelli sono b
 | K2 / K3 / K4 | traccia / preset / pitch bend a scatti |
 | K5..K8 | risonanza, cutoff, velocità LFO, drive (64 = la patch com'è) |
 | KNOB BANK | K5..K8 passano alle manopole della pagina |
-| Pitch wheel / mod wheel | pitch bend (±2 semitoni) e CC1 (vibrato e sorgente MODW della patch bay) |
+| Pitch wheel / mod wheel | pitch bend (±2 semitoni) e CC1: un po' di vibrato; sui preset dove nessun cavo parte da MODW apre anche il cutoff (fino a 3 ottave), altrimenti va dove portano i cavi |
 | PARA (EDIT) | pagina TRACK; premuto di nuovo scorre le sue 4 pagine |
 | SEQ, SEQ PLAY, SEQ REC, OCTAVE- / + | come in XA347 |
 
@@ -113,11 +113,11 @@ Tutto si comanda anche via MIDI dall'USB:
 
 ## Compilare, installare, tornare indietro
 
-GitHub Actions compila `gm347.fwsc` (Pro e Starrykey), `gm347-elite.fwsc` e `gm347-mke.fwsc` a ogni push e li
-mette negli artifact. Si installa come XA347: `python3 tools/fm1_install.py gm347.fwsc` o la pagina
-`web/index.html` (anche su GitHub Pages, con l'emulatore che suona GM-347 nel browser). Per tornare al
+GitHub Actions compila `gm37.fwsc` (Pro e Starrykey), `gm37-elite.fwsc` e `gm37-mke.fwsc` a ogni push e li
+mette negli artifact. Si installa come XA347: `python3 tools/fm1_install.py gm37.fwsc` o la pagina
+`web/index.html` (anche su GitHub Pages, con l'emulatore che suona GM-37 nel browser). Per tornare al
 firmware originale: M-UPGRADE di M-Vave con il pacchetto originale.
 
-Le canzoni salvate con XA347 restano: si aprono con i suoni di GM-347 al posto di quelli di XA.
+Le canzoni salvate con XA347 restano: si aprono con i suoni di GM-37 al posto di quelli di XA.
 
 Non affiliato con Moog, Roland o M-Vave.

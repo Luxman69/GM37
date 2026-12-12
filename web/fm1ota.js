@@ -15,7 +15,7 @@ export const FINISH_CHECK = 0xE0000000, FINISH_WRITE = 0xF0000000;
 export const MAXDATA = 512;
 export const BLOCKS = 20, BLK = 0x30, KEEP = 0x2F;
 export const LOADER_MARK = new TextEncoder().encode("FELUCCA-LOADER-1");
-export const PORT_RE = /fm-?1|felucca|ota|composite|sinco|usb-midi|smk|mke-?p37|starrykey|xa347|gm-?347/i;   // never probe other gear
+export const PORT_RE = /fm-?1|felucca|ota|composite|sinco|usb-midi|smk|mke-?p37|starrykey|xa347|gm-?37/i;   // never probe other gear
 export const OPEN_RE = /^FM1_(OFFICIAL_OPEN|COMMUNITY_\d+)$/;
 export const STOCK = "FM-1_015";
 export const STOCK_SHA256 = "db1642b2b6fa5c2cccb11ffd13878068bb28601678d3644049f99dc40e7edb8a";

@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
-# GM-347: even out the presets' levels: render each at level 1 (gr_levels.txt aside), then write the levels that
+# GM-37: even out the presets' levels: render each at level 1 (gr_levels.txt aside), then write the levels that
 # bring each to the same loudness (TARGET rms) into tools/gr_levels.txt and regenerate gr_patches.h.
 set -e
 cd "$(dirname "$0")/.."
@@ -15,7 +15,7 @@ cc -O2 -std=c99 -DOM_HOST -Ifirmware/src/dsp -Ibuild/gen -o build/host/gr_level 
 build/host/gr_level | python3 -c "
 import sys
 t = float(sys.argv[1])
-print('# GM-347 preset levels (tools/gr_level.sh): program level')
+print('# GM-37 preset levels (tools/gr_level.sh): program level')
 for line in sys.stdin:
     p, r = line.split()
     r = float(r)

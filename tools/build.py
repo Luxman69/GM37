@@ -6,10 +6,10 @@ loader and an installable .fwsc package.
 
   tools/build.py [--release X.Y[-suffix]] [--model pro|elite|mke]
 
-Outputs in build/: fm1gm.bin (app), loader/ota.bin (update loader), gm347.fwsc (package, identity
+Outputs in build/: fm1gm.bin (app), loader/ota.bin (update loader), gm37.fwsc (package, identity
 SMK-37 Pro_760). MODEL=elite / mke (or --model): the same firmware under the SMK-37 Elite's or the MKE-P37's model
 name (identity, loader, update record: -DSMK_MODEL), so M-Vave's updater still takes that unit's own package later:
-gm347-elite.fwsc, gm347-mke.fwsc. The Starrykey 37 Play takes the Pro build. See BUILDING.md for the toolchain and the SDK.
+gm37-elite.fwsc, gm37-mke.fwsc. The Starrykey 37 Play takes the Pro build. See BUILDING.md for the toolchain and the SDK.
 
 The JieLi toolchain is Linux x86-64 only. JIELI_TOOLCHAIN points at it; on
 macOS (or with JIELI_DOCKER=1) each tool runs in a linux/amd64 container.
@@ -374,7 +374,7 @@ def main():
     model = (a.model or os.environ.get("MODEL") or "pro").lower()
     if model not in MODELS:
         raise SystemExit(f"MODEL={model}: pro, elite or mke")
-    stem = "gm347"
+    stem = "gm37"
     if model != "pro":              # another model name: identity, loader and update record (fm1_cc.h SMK_MODEL)
         CFLAGS.append(f'-DSMK_MODEL="{MODELS[model]}"')
         PRODUCT = PRODUCT.replace(MODELS["pro"], MODELS[model])

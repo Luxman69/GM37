@@ -1,4 +1,4 @@
-# GM-347 preset levels (tools/gr_level.sh): program level
+# GM-37 preset levels (tools/gr_level.sh): program level
 0 0.980
 1 0.923
 2 0.787

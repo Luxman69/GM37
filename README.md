@@ -1,4 +1,4 @@
-# GM-347
+# GM-37
 
 **Firmware per M-Vave SMK-37 Pro** ispirato a un synth analogico semi-modulare del 2018: due oscillatori, rumore,
 filtro ladder, passa-alto, ADSR, LFO con S&H, patch bay virtuale, modi mono / drone / poly, riverbero a molla,

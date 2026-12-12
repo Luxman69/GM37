@@ -5,7 +5,7 @@
 The fake device (FoMni's, from its web installer's tests): identity on the handshake,
 then "device asks, host answers" reads of the logical image. Run from the repo root:
   python3 tests/install_test.py
-Also reads the built package, build/gm347.fwsc, when there is one."""
+Also reads the built package, build/gm37.fwsc, when there is one."""
 import io
 import queue
 import shutil
@@ -233,11 +233,11 @@ def installs():
 
 
 def smk37():
-    """GM-347: SMK-37 packages only on SMK-37s, also when finishing a write in update mode (resume), and the other way
+    """GM-37: SMK-37 packages only on SMK-37s, also when finishing a write in update mode (resume), and the other way
     round; the model is the identity's part before "_" (the SMK's has a space)"""
     smk = package("SMK-37 Pro_760")
     simg = I.logical_image(smk)
-    sp = pkgfile("gm347.fwsc", smk)
+    sp = pkgfile("gm37.fwsc", smk)
     fm1 = package("FM-1_760")
     fimg = I.logical_image(fm1)
     fp = pkgfile("fm1xa.fwsc", fm1)
@@ -246,7 +246,7 @@ def smk37():
                   after_write="SMK-37 Pro_760")
     rc, out, err = cli([sp, "--yes"], dev)
     ok(rc == 0 and dev.bad == 0 and dev.upgrades == 2 and "SMK-37 Pro_760" in out,
-       "SMK-37 Pro (stock) -> GM-347: installs, the SMK port name found")
+       "SMK-37 Pro (stock) -> GM-37: installs, the SMK port name found")
     dev = FakeFM1(simg, identity="ota-SMK-37 Pro_900", name="Felucca Update", after_write="SMK-37 Pro_760")
     rc, out, err = cli([sp, "--yes"], dev)
     ok(rc == 0 and dev.upgrades == 1, "SMK loader in update mode + SMK package: finishes the write")
@@ -376,9 +376,9 @@ def to_stock():
 
 
 def built_package():
-    clean = ROOT / "build/gm347.fwsc"
+    clean = ROOT / "build/gm37.fwsc"
     if not clean.exists():
-        print("built package: skipped (no build/gm347.fwsc)")
+        print("built package: skipped (no build/gm37.fwsc)")
         return
     raw = clean.read_bytes()
     ok(I.product_of(raw).startswith("SMK-37 Pro_76"), f"{clean.name} identity {I.product_of(raw)} (SMK-37 Pro_76...)")

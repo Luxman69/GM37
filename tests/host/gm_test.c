@@ -130,7 +130,7 @@ static void test_programs(const char *dir)
         midi(0x80, 60, 0);
         midi(0x80, 64, 0);
         midi(0x80, 67, 0);
-        midi(0xB0, 123, 0);                     /* GM-347: all notes off closes a drone */
+        midi(0xB0, 123, 0);                     /* GM-37: all notes off closes a drone */
         run(44100 * 3);
         meter_reset();
         run(44100 * 4);                         /* long releases end, and the reverb tails off */
@@ -180,7 +180,7 @@ static void test_drums(const char *dir)
  * sounds with no beating or fade of their own) */
 static void test_sustain(void)
 {
-    static const int PROG[] = {50, 77, 1};          /* GM-347: Poly Organ, Tuba, Round Sub */
+    static const int PROG[] = {50, 77, 1};          /* GM-37: Poly Organ, Tuba, Round Sub */
     int p, k, w;
     midi(0xB0, 91, 0);
     midi(0xB0, 93, 0);                                  /* and no chorus: its sweep moves the level */
@@ -285,7 +285,7 @@ static void test_nan_guard(void)
     static const char *WHAT[3] = {"voice NaN", "reverb NaN", "voice 3e32"};
     for (w = 0; w < 3; w++) {
         uint32_t r0 = gm_resets;
-        midi(0xC0, 0, 0);                       /* GM-347: Nonna Bass */
+        midi(0xC0, 0, 0);                       /* GM-37: Nonna Bass */
         midi(0x90, 60, 100);
         run(4410);
         gm_test_poison(w);
@@ -308,7 +308,7 @@ static void test_polyphony_cost(void)
     int i, p;
     clock_t t0;
     double us;
-    static const int HEAVY[] = {56, 57, 58, 59, 60};  /* GM-347: five poly pads */
+    static const int HEAVY[] = {56, 57, 58, 59, 60};  /* GM-37: five poly pads */
     for (p = 0; p < 5; p++) {
         midi(0xC0 | (uint32_t)p, (uint32_t)HEAVY[p], 0);
         for (i = 0; i < 5; i++)
@@ -708,7 +708,7 @@ static void test_step_move(void)
 {
     int s, i;
     uint32_t k, on = 0;
-    midi(0xC4, 0, 0);                           /* GM-347: a plain mono patch on its channel (not a drone) */
+    midi(0xC4, 0, 0);                           /* GM-37: a plain mono patch on its channel (not a drone) */
     post(SC_SONG, SP_BARS, 0, 0, 2);
     post(SC_SONG, SP_QUANT, 0, 0, 2);           /* 1/8: steps of 24 */
     post(SC_SELECT, 4, 0, 0, 0);
@@ -736,7 +736,7 @@ static void test_step_move(void)
     run(GM_SR * 3);                             /* quiet first */
     post(SC_STEP_MOVE, 4, 60, 1, 5u);           /* C and D (bits 0 and 2 from 60) up a semitone */
     run(256);
-    /* GM-347: the track plays patch 0, a mono patch: one voice */
+    /* GM-37: the track plays patch 0, a mono patch: one voice */
     CHECK(gm_voices_used == 1, "the moved notes are not heard at their new pitch: %u voices", gm_voices_used);
     run(GM_SR * 3);
     CHECK(gm_voices_used == 0, "the preview did not end: %u voices", gm_voices_used);

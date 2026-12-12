@@ -112,12 +112,12 @@ def stock_cases(name, image, ours):
 
 TMP = Path(os.environ.get("TMPDIR", "/tmp")) / "fm1_rescue_test"
 TMP.mkdir(parents=True, exist_ok=True)
-# GM-347: tools/fm1_rescue.py is the FM-1's (its flash ids, its 0x93000 / 0xA9000 images); on an SMK-37 it must
+# GM-37: tools/fm1_rescue.py is the FM-1's (its flash ids, its 0x93000 / 0xA9000 images); on an SMK-37 it must
 # refuse at the flash check, before anything is written (the SMK's part is 0xEB6014)
 ok(0xEB6014 not in R.FLASH_IDS, "fm1_rescue.py refuses an SMK-37 (flash id 0xEB6014 not accepted)")
 pkg = ROOT / "build/fm1xa.fwsc"            # an FM1_XA package, when one is put there by hand
 if not pkg.exists():
-    print("rescue tests: FM-1 cases skipped (GM-347 builds gm347.fwsc, an SMK-37 package)")
+    print("rescue tests: FM-1 cases skipped (GM-37 builds gm37.fwsc, an SMK-37 package)")
     sys.exit(1 if failed else 0)
 ours = R.package_flash_image(pkg.read_bytes())
 ok(len(ours) == 0x93000, "FM1-GM's flash image is [0, 0x93000)")
